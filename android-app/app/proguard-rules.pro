@@ -1,0 +1,2 @@
+-keep class org.webrtc.** { *; }
+-keepclassmembers class com.screenroom.app.MainActivity$Bridge { public *; }

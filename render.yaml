@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: screen-room
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MAX_PEERS_PER_ROOM
+        value: "12"
+      - key: ROOM_TTL_MS
+        value: "21600000"
+      # Banco de dados (contas e salas). Cole aqui o endereço do Neon — veja o README.
+      - key: DATABASE_URL
+        sync: false
+      # Opcional: servidor TURN para redes difíceis (4G, CGNAT). Preencha no painel do Render.
+      - key: TURN_URLS
+        sync: false
+      - key: TURN_USERNAME
+        sync: false
+      - key: TURN_CREDENTIAL
+        sync: false

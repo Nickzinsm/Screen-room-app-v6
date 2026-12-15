@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#1b8fd6" />
+<meta name="description" content="Screen Room — salas para transmitir a tela em baixa latência, no PC e no celular." />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Screen Room" />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="/style.css" />
+<title>Screen Room</title>
+</head>
+<body>
+
+<!-- SVG icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20.5h8M12 16.5v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 7v6M9.5 9.5 12 7l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="2.5" y="6" width="13" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m15.5 10.5 6-3.5v10l-6-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-5 4.5V16A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 4.8a3.3 3.3 0 0 1 0 6.4M18 14.8c1.9.7 3.1 2.4 3.5 5.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-leave" viewBox="0 0 24 24"><path d="M14 4h3.5A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5H14M10 8l-4 4 4 4M6 12h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 14.5c1 1.4 2.3 2 4 2s3-.6 4-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="9.5" r="1.3" fill="currentColor"/><circle cx="15" cy="9.5" r="1.3" fill="currentColor"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z" fill="currentColor"/><path d="m16 9.5 5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="12" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="18.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8.2 10.8 7.6-4M8.2 13.2l7.6 4" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M3.5 11.5 20.5 4l-6.5 17-3-7.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="9" cy="9" r="1.4" fill="currentColor"/><circle cx="15" cy="15" r="1.4" fill="currentColor"/><circle cx="15" cy="9" r="1.4" fill="currentColor"/><circle cx="9" cy="15" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4.1-2 1.5a12 12 0 0 0 6.3 6.3l1.5-2 4.1 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-hangup" viewBox="0 0 24 24"><path d="M3 14.5c4.8-4.4 13.2-4.4 18 0l-1.8 2.6-3.6-1.1v-2.4a12.6 12.6 0 0 0-7.2 0V16l-3.6 1.1z" fill="currentColor"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m4 4 16 16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5M19 8v6M16 11h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-group" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="8" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 19.5c.5-3.2 2.7-5 5.5-5s5 1.8 5.5 5M14 14.2c3.3-.6 6.6.9 7.5 5.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5z" fill="currentColor"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-rooms" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="10" r="2.2" fill="currentColor"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<!-- Frutiger Aero sky backdrop -->
+<div class="sky" aria-hidden="true">
+  <div class="sun"></div>
+  <div class="swoosh s1"></div>
+  <div class="swoosh s2"></div>
+  <div class="swoosh s3"></div>
+  <div class="bubbles"></div>
+  <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none">
+    <defs>
+      <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9be35a"/><stop offset=".55" stop-color="#4fb42c"/><stop offset="1" stop-color="#2b8a1c"/></linearGradient>
+      <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4f27c"/><stop offset="1" stop-color="#5cbf33"/></linearGradient>
+      <linearGradient id="hillGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    </defs>
+    <path d="M0 150C240 70 470 90 720 140s520 60 720-40v200H0z" fill="url(#hillB)" opacity=".85"/>
+    <path d="M0 190c260-80 560-70 820-10s430 40 620-30v110H0z" fill="url(#hillA)"/>
+    <path d="M0 190c260-80 560-70 820-10s430 40 620-30v14c-190 66-360 82-620 24S260 128 0 206z" fill="url(#hillGloss)"/>
+  </svg>
+</div>
+
+<!-- AUTH: login / create account -->
+<section id="authView" class="lobby hide">
+  <div class="lobby-card glass">
+    <img class="app-logo" src="/icons/logo-256.png" alt="" width="96" height="96" />
+    <h1>Screen <span>Room</span></h1>
+    <p class="tagline">Entre na sua conta para criar salas e transmitir a tela — no PC e no celular.</p>
+    <div class="seg" role="tablist">
+      <button id="tabLogin" class="seg-btn on" type="button" role="tab">Entrar</button>
+      <button id="tabRegister" class="seg-btn" type="button" role="tab">Criar conta</button>
+    </div>
+    <form id="authForm" autocomplete="on">
+      <label class="field">
+        <span>Nome de usuário</span>
+        <input id="authUser" class="input" placeholder="Ex.: Ghostin" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" enterkeyhint="next" required />
+      </label>
+      <label class="field">
+        <span>Senha</span>
+        <input id="authPass" class="input" type="password" placeholder="Mínimo 6 caracteres" maxlength="100" autocomplete="current-password" enterkeyhint="go" required />
+      </label>
+      <p id="authHint" class="form-hint hide">Usuário: 3 a 20 caracteres, só letras, números, _ ou .</p>
+      <p id="authError" class="form-error hide" role="alert"></p>
+      <button id="authSubmit" class="btn green wide" type="submit">Entrar</button>
+    </form>
+    <button id="installBtn" class="install-link hide" type="button"><svg><use href="#i-download"/></svg> Instalar o app neste dispositivo</button>
+    <a id="androidLink" class="android-link hide" href="/android"><svg><use href="#i-download"/></svg> Baixar o app Android para transmitir a tela do celular</a>
+  </div>
+</section>
+
+<!-- HOME (logged in): Salas / Amigos / Conversas -->
+<section id="lobby" class="home hide">
+  <header class="topbar glass home-top">
+    <div class="brand"><img class="brand-logo" src="/icons/favicon-64.png" alt="" width="36" height="36" /><span class="brand-text">Screen <b>Room</b></span></div>
+    <span class="flex1"></span>
+    <button id="settingsBtn" class="icon-round" type="button" title="Configurações" aria-label="Configurações"><svg><use href="#i-gear"/></svg></button>
+    <button id="meBtn" class="me-chip" type="button" title="Meu perfil">
+      <img id="meAvatar" class="avatar-img" src="/avatars/ciano.png" alt="" /><b id="meName">—</b>
+    </button>
+  </header>
+
+  <div class="home-main">
+    <nav class="home-nav glass" aria-label="Seções">
+      <button class="nav-btn on" data-tab="rooms" type="button"><span class="orb"><svg><use href="#i-rooms"/></svg></span><span class="lbl">Salas</span></button>
+      <button class="nav-btn" data-tab="friends" type="button"><span class="orb"><svg><use href="#i-people"/></svg><i id="friendsBadge" class="badge-count hide">0</i></span><span class="lbl">Amigos</span></button>
+      <button class="nav-btn" data-tab="convs" type="button"><span class="orb"><svg><use href="#i-chat"/></svg><i id="convsBadge" class="badge-count hide">0</i></span><span class="lbl">Conversas</span></button>
+    </nav>
+
+    <aside class="home-list glass">
+      <!-- Salas -->
+      <div id="tab-rooms" class="tab-pane">
+        <h2 class="pane-title">Salas de transmissão</h2>
+        <label class="field">
+          <span>Entrar numa sala</span>
+          <div class="input-row">
+            <input id="room" class="input code-input" placeholder="Ex.: GAMES-DO-NICK" maxlength="32" autocomplete="off" autocapitalize="characters" enterkeyhint="go" />
+            <button id="join" class="btn green" type="button">Entrar</button>
+          </div>
+        </label>
+        <p id="joinError" class="form-error hide" role="alert"></p>
+        <label class="field">
+          <span>Criar sala nova <small class="muted">(nome opcional)</small></span>
+          <div class="input-row">
+            <input id="newRoomName" class="input" placeholder="Ex.: Games do Nick" maxlength="40" autocomplete="off" enterkeyhint="done" />
+            <button id="createRoom" class="btn aqua" type="button"><svg><use href="#i-plus"/></svg><span>Criar</span></button>
+          </div>
+        </label>
+        <div id="myRoomsWrap" class="recent hide">
+          <span>Minhas salas</span>
+          <div id="myRooms" class="room-list"></div>
+        </div>
+        <div id="recentWrap" class="recent hide">
+          <span>Visitadas recentemente</span>
+          <div id="recent" class="chips"></div>
+        </div>
+      </div>
+
+      <!-- Amigos -->
+      <div id="tab-friends" class="tab-pane hide">
+        <h2 class="pane-title">Amigos</h2>
+        <form id="addFriendForm" class="input-row" autocomplete="off">
+          <input id="addFriendInput" class="input" placeholder="Nome de usuário do amigo" maxlength="20" autocapitalize="off" spellcheck="false" />
+          <button class="btn green icon-only" type="submit" title="Adicionar amigo" aria-label="Adicionar amigo"><svg><use href="#i-user-plus"/></svg></button>
+        </form>
+        <p id="addFriendMsg" class="form-hint hide"></p>
+        <div id="incomingWrap" class="recent hide"><span>Pedidos recebidos</span><div id="incomingList" class="people-list"></div></div>
+        <div id="friendsWrap" class="recent"><span>Seus amigos <b id="friendsCount" class="muted"></b></span><div id="friendsList" class="people-list"></div></div>
+        <div id="outgoingWrap" class="recent hide"><span>Pedidos enviados</span><div id="outgoingList" class="people-list"></div></div>
+      </div>
+
+      <!-- Conversas -->
+      <div id="tab-convs" class="tab-pane hide">
+        <div class="pane-head">
+          <h2 class="pane-title">Conversas</h2>
+          <button id="newGroupBtn" class="btn aqua sm" type="button"><svg><use href="#i-group"/></svg><span>Novo grupo</span></button>
+        </div>
+        <div id="convList" class="conv-list"></div>
+      </div>
+    </aside>
+
+    <section id="detailPane" class="home-detail glass">
+      <div id="detailEmpty" class="detail-empty">
+        <img class="app-logo" src="/icons/logo-256.png" alt="" width="96" height="96" />
+        <h2>Bem-vindo ao Screen Room</h2>
+        <p>Entre numa <b>sala</b> para transmitir a tela, adicione <b>amigos</b> e converse no privado ou em <b>grupos</b> — com chamada de voz e compartilhamento de tela.</p>
+      </div>
+      <div id="chatView" class="chat-view hide">
+        <header class="chat-head">
+          <button id="chatBack" class="icon-round back-btn" type="button" aria-label="Voltar"><svg><use href="#i-back"/></svg></button>
+          <div id="chatAvatar" class="chat-avatar"></div>
+          <div class="chat-title"><b id="chatTitle">—</b><small id="chatSub"></small></div>
+          <button id="chatCall" class="icon-round call-btn" type="button" title="Ligar" aria-label="Ligar"><svg><use href="#i-phone"/></svg></button>
+          <button id="chatMembers" class="icon-round" type="button" title="Membros do grupo" aria-label="Membros do grupo"><svg><use href="#i-group"/></svg></button>
+        </header>
+        <div id="callBanner" class="call-banner hide"><span>📞 Chamada em andamento <b id="callBannerCount"></b></span><button id="callBannerJoin" class="btn green sm" type="button">Entrar</button></div>
+        <div id="dmMessages" class="messages dm-messages"></div>
+        <form id="dmForm" class="chat-form" autocomplete="off">
+          <input id="dmInput" class="input" placeholder="Escreva uma mensagem…" maxlength="2000" enterkeyhint="send" />
+          <button class="btn aqua icon-only" type="submit" aria-label="Enviar"><svg><use href="#i-send"/></svg></button>
+        </form>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ROOM -->
+<div id="app" class="app hide">
+  <header class="topbar glass">
+    <div class="brand"><img class="brand-logo" src="/icons/favicon-64.png" alt="" width="36" height="36" /><span class="brand-text">Screen <b>Room</b></span></div>
+    <button id="roomPill" class="room-pill" type="button" title="Copiar convite">
+      <span class="room-label">SALA</span><code id="roomCode">—</code><svg><use href="#i-copy"/></svg>
+    </button>
+    <div class="status-wrap"><i id="statusDot" class="status-dot"></i><span id="status">Desconectado</span></div>
+    <button id="topAvatar" class="top-avatar" type="button" title="Meu perfil"><img id="topAvatarImg" class="avatar-img" src="/avatars/ciano.png" alt="Meu perfil" /></button>
+  </header>
+
+  <main class="main">
+    <aside id="peoplePanel" class="panel people glass sheet">
+      <div class="panel-head">
+        <span>Na sala <b id="peerCount">1</b></span>
+        <button class="btn glass-btn icon-only sm sheet-close" data-close="peoplePanel" type="button" aria-label="Fechar"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div id="peers" class="peer-list"></div>
+      <div class="invite-box">
+        <span>Convide alguém</span>
+        <button id="inviteBtn" class="btn aqua sm" type="button"><svg><use href="#i-share"/></svg> Enviar convite</button>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div id="videos" class="videos" data-count="0"></div>
+      <div id="empty" class="empty">
+        <div id="voiceGrid" class="voice-grid"></div>
+        <div class="empty-card glass">
+          <strong id="emptyTitle">Ninguém está transmitindo</strong>
+          <p id="emptyText">Ligue o microfone para conversar ou transmita a sua tela.</p>
+          <div class="empty-actions">
+            <button class="btn aqua" data-action="screen" type="button"><svg><use href="#i-screen"/></svg> Transmitir tela</button>
+            <button class="btn glass-btn" data-action="invite" type="button"><svg><use href="#i-share"/></svg> Convidar</button>
+          </div>
+        </div>
+      </div>
+      <div id="reactionLayer" class="reaction-layer" aria-hidden="true"></div>
+      <div id="audioSinks" hidden></div>
+
+      <nav class="dock glass" aria-label="Controles">
+        <button id="btnPeople" class="orb-btn mobile-only" type="button"><span class="orb"><svg><use href="#i-people"/></svg></span><span class="lbl">Pessoas</span></button>
+        <button id="btnMic" class="orb-btn" type="button"><span class="orb"><svg><use href="#i-mic-off"/></svg></span><span class="lbl">Mic</span></button>
+        <button id="btnScreen" class="orb-btn" type="button"><span class="orb aqua"><svg><use href="#i-screen"/></svg></span><span class="lbl">Tela</span></button>
+        <button id="btnStop" class="orb-btn hide" type="button"><span class="orb red"><svg><use href="#i-stop"/></svg></span><span class="lbl">Parar</span></button>
+        <span class="dock-sep"></span>
+        <div class="pop-wrap">
+          <button id="btnReact" class="orb-btn" type="button"><span class="orb"><svg><use href="#i-smile"/></svg></span><span class="lbl">Reagir</span></button>
+          <div id="reactPop" class="popover glass react-pop hide">
+            <button type="button">👍</button><button type="button">😂</button><button type="button">🔥</button><button type="button">😮</button><button type="button">👏</button><button type="button">❤️</button>
+          </div>
+        </div>
+        <button id="btnChat" class="orb-btn" type="button"><span class="orb"><svg><use href="#i-chat"/></svg><i id="unread" class="badge-count hide">0</i></span><span class="lbl">Chat</span></button>
+        <div class="pop-wrap">
+          <button id="btnSettings" class="orb-btn" type="button"><span class="orb"><svg><use href="#i-gear"/></svg></span><span class="lbl">Ajustes</span></button>
+          <div id="settingsPop" class="popover glass settings-pop hide">
+            <label class="field compact"><span>Qualidade da transmissão</span>
+              <select id="quality" class="input">
+                <option value="2160">4K · 30 FPS</option>
+                <option value="1440">1440p · 60 FPS</option>
+                <option value="1080" selected>1080p · 60 FPS</option>
+                <option value="720">720p · 60 FPS</option>
+                <option value="480">480p · 30 FPS (internet fraca)</option>
+              </select>
+            </label>
+            <label class="field compact"><span>Prioridade</span>
+              <select id="priority" class="input">
+                <option value="motion" selected>Fluidez (jogos, vídeos)</option>
+                <option value="detail">Nitidez (texto, código)</option>
+              </select>
+            </label>
+            <label class="check"><input id="shareAudio" type="checkbox" checked /> <span>Enviar o áudio (som do PC ou do celular)</span></label>
+            <button id="themeQuick" class="btn glass-btn sm" type="button"><svg><use href="#i-moon"/></svg> Tema claro/escuro</button>
+            <button id="installBtn2" class="btn aqua sm hide" type="button"><svg><use href="#i-download"/></svg> Instalar app</button>
+          </div>
+        </div>
+        <button id="btnLeave" class="orb-btn" type="button"><span class="orb red"><svg><use href="#i-leave"/></svg></span><span class="lbl">Sair</span></button>
+      </nav>
+    </section>
+
+    <aside id="chatPanel" class="panel chat glass sheet">
+      <div class="panel-head">
+        <span>Chat da sala</span>
+        <button class="btn glass-btn icon-only sm sheet-close" data-close="chatPanel" type="button" aria-label="Fechar"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div id="messages" class="messages">
+        <div class="msg-empty">Nenhuma mensagem ainda. Diga oi! 👋</div>
+      </div>
+      <form id="chatForm" class="chat-form" autocomplete="off">
+        <input id="chatInput" class="input" placeholder="Escreva uma mensagem…" maxlength="500" enterkeyhint="send" />
+        <button class="btn aqua icon-only" type="submit" aria-label="Enviar"><svg><use href="#i-send"/></svg></button>
+      </form>
+    </aside>
+  </main>
+  <div id="scrim" class="scrim hide"></div>
+</div>
+
+<div id="appPrompt" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="appPromptTitle">
+  <div class="modal-card glass">
+    <div class="orb-logo small" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-screen"/></svg></div>
+    <h2 id="appPromptTitle">Transmitir a tela do celular</h2>
+    <p>O navegador do celular não deixa transmitir a tela. Instale o app <b>Screen Room para Android</b>: ele abre esta mesma sala e transmite a tela inteira do celular.</p>
+    <div class="modal-actions">
+      <a class="btn green" href="/android"><svg><use href="#i-download"/></svg><span>Baixar app Android</span></a>
+      <button id="appPromptClose" class="btn glass-btn" type="button">Agora não</button>
+    </div>
+  </div>
+</div>
+
+<div id="groupModal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="groupModalTitle">
+  <div class="modal-card glass wide-card">
+    <h2 id="groupModalTitle">Novo grupo</h2>
+    <label class="field"><span>Nome do grupo</span><input id="groupName" class="input" maxlength="40" placeholder="Ex.: Turma do Aero" /></label>
+    <p class="field-label">Escolha os amigos</p>
+    <div id="groupPick" class="pick-list"></div>
+    <p id="groupError" class="form-error hide" role="alert"></p>
+    <div class="modal-actions">
+      <button id="groupCreate" class="btn green" type="button">Criar grupo</button>
+      <button id="groupCancel" class="btn glass-btn" type="button">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<div id="membersModal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="membersTitle">
+  <div class="modal-card glass wide-card">
+    <h2 id="membersTitle">Grupo</h2>
+    <div id="renameRow" class="input-row hide">
+      <input id="renameInput" class="input" maxlength="40" />
+      <button id="renameBtn" class="btn aqua" type="button">Renomear</button>
+    </div>
+    <p class="field-label">Membros <b id="membersCount" class="muted"></b></p>
+    <div id="membersList" class="people-list"></div>
+    <div id="addMemberWrap" class="hide">
+      <p class="field-label">Adicionar amigos</p>
+      <div id="addMemberList" class="people-list"></div>
+    </div>
+    <p id="membersError" class="form-error hide" role="alert"></p>
+    <div class="modal-actions">
+      <button id="leaveGroupBtn" class="btn glass-btn danger-text" type="button">Sair do grupo</button>
+      <button id="deleteGroupBtn" class="btn glass-btn danger-text hide" type="button">Apagar grupo</button>
+      <button id="membersClose" class="btn aqua" type="button">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<div id="settingsModal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-card glass">
+    <h2 id="settingsTitle">Configurações</h2>
+    <p class="field-label">Tema</p>
+    <div class="seg three" role="radiogroup" aria-label="Tema">
+      <button class="seg-btn" data-theme-opt="light" type="button"><svg><use href="#i-sun"/></svg> Claro</button>
+      <button class="seg-btn" data-theme-opt="dark" type="button"><svg><use href="#i-moon"/></svg> Escuro</button>
+      <button class="seg-btn" data-theme-opt="auto" type="button">Automático</button>
+    </div>
+    <label class="check"><input id="soundsToggle" type="checkbox" checked /> <span>Sons de mensagem e chamada</span></label>
+    <div class="modal-actions"><button id="settingsClose" class="btn aqua" type="button">Pronto</button></div>
+  </div>
+</div>
+
+<div id="ringModal" class="modal ring hide" role="alertdialog" aria-modal="true" aria-labelledby="ringTitle">
+  <div class="modal-card glass ring-card">
+    <div class="ring-avatar"><img id="ringAvatar" class="avatar-img xl" src="/avatars/ciano.png" alt="" /></div>
+    <h2 id="ringTitle">Chamada</h2>
+    <p id="ringSub">está te ligando…</p>
+    <div class="ring-actions">
+      <button id="ringDecline" class="ring-btn" type="button"><span class="orb red"><svg><use href="#i-hangup"/></svg></span><span class="lbl">Recusar</span></button>
+      <button id="ringAccept" class="ring-btn" type="button"><span class="orb green"><svg><use href="#i-phone"/></svg></span><span class="lbl">Atender</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="profileModal" class="modal hide" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+  <div class="modal-card glass profile-card">
+    <img id="profileAvatar" class="avatar-img xl" src="/avatars/ciano.png" alt="" />
+    <h2 id="profileTitle"><span id="profileName">—</span></h2>
+    <p>Escolha o seu avatar:</p>
+    <div id="avatarGrid" class="avatar-grid"></div>
+    <div class="modal-actions">
+      <button id="profileSave" class="btn green" type="button">Salvar</button>
+      <button id="profileClose" class="btn glass-btn" type="button">Fechar</button>
+    </div>
+    <button id="logoutBtn" class="link-btn" type="button">Sair da conta</button>
+  </div>
+</div>
+
+<div id="toast" class="toast glass hide" role="status" aria-live="polite"></div>
+
+<script src="/app.js"></script>
+<script src="/home.js"></script>
+</body>
+</html>

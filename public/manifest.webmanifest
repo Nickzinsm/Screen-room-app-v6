@@ -1,0 +1,24 @@
+{
+  "name": "Screen Room",
+  "short_name": "Screen Room",
+  "description": "Salas para transmitir a tela em baixa latência, no PC e no celular.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone"],
+  "orientation": "any",
+  "background_color": "#3aaef0",
+  "theme_color": "#1b8fd6",
+  "lang": "pt-BR",
+  "categories": ["social", "productivity", "entertainment"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/icons/screenshot-wide.png", "sizes": "1280x800", "type": "image/png", "form_factor": "wide", "label": "Sala com transmissão no PC" },
+    { "src": "/icons/screenshot-phone.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Screen Room no celular" }
+  ]
+}

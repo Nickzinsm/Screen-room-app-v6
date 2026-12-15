@@ -376,6 +376,20 @@ function removePeer(ws) {
   if (social.isCallRoom(room)) social.onCallLeave(room);
 }
 
+function evictPeer(room, pid, message) {
+  const r = getRoom(room);
+  const p = r?.peers.get(pid);
+  if (!p) return;
+  if (p.removeTimer) { clearTimeout(p.removeTimer); p.removeTimer = null; }
+  if (p.ws) {
+    send(p.ws, { type: 'session-replaced', message });
+    p.ws._room = null;
+    try { p.ws.close(4000, 'replaced'); } catch {}
+  }
+  r.peers.delete(pid);
+  broadcast(room, pid, { type: 'peer-left', id: pid });
+}
+
 // Socket closed without "leave": hold the seat for RESUME_GRACE_MS.
 function socketLost(ws) {
   const room = ws._room, id = ws._id;
@@ -406,6 +420,13 @@ async function joinRoom(ws, msg, room) {
 
     if (!rooms.has(room)) rooms.set(room, { peers: new Map(), chat: [], lastActivity: Date.now() });
     const r = getRoom(room);
+    // One account = one person in the room. A new session of the same account (another device,
+    // or the app reopened before the old connection timed out) replaces the old one right away.
+    if (!msg.companion) {
+      for (const [pid, p] of [...r.peers]) {
+        if (p.userId === user.id && !p.companion) evictPeer(room, pid, 'Você entrou nesta sala em outro aparelho.');
+      }
+    }
     if (r.peers.size >= MAX_PEERS_PER_ROOM) {
       return send(ws, { type: 'error', code: 'ROOM_FULL', message: 'Essa sala atingiu o limite de participantes.' });
     }

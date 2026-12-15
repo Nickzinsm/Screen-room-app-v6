@@ -392,6 +392,10 @@ async function handle(m) {
       }
       if (m.code === 'AUTH_REQUIRED') { leave(); setAuth(null); showAuth(); }
       return;
+    case 'session-replaced':
+      toast(m.message || 'Você entrou nesta sala em outro aparelho.', 3500);
+      leave();
+      return;
     case 'room-closed':
       toast(m.message || 'A sala foi apagada.', 3500);
       dropRecent(state.room);
@@ -929,7 +933,13 @@ async function toggleMic(forceOn) {
     if (forceOn === false) return;
     if (!navigator.mediaDevices?.getUserMedia) { toast('Este navegador não permite usar o microfone.'); return; }
     try {
-      const s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      let s;
+      try {
+        s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      } catch (first) {
+        if (first?.name === 'NotAllowedError') throw first;
+        s = await navigator.mediaDevices.getUserMedia({ audio: true }); // some phones reject the extra options
+      }
       if (!state.room) { s.getTracks().forEach((t) => t.stop()); return; }
       state.micStream = s; state.micOn = true;
       try { s.getAudioTracks()[0].contentHint = 'speech'; } catch {}
@@ -938,7 +948,12 @@ async function toggleMic(forceOn) {
       refreshSenders();
       if (isAndroidApp) { try { native.voiceStart?.(); } catch {} }
     } catch (e) {
-      toast(e?.name === 'NotAllowedError' ? 'Permissão do microfone negada.' : 'Não foi possível abrir o microfone.');
+      const why = e?.name === 'NotAllowedError' ? 'Permissão do microfone negada. Libere em Configurações do aparelho.'
+        : e?.name === 'NotFoundError' ? 'Nenhum microfone encontrado.'
+        : e?.name === 'NotReadableError' ? (isAndroidApp ? 'O Android não liberou o microfone. Atualize o app Screen Room (versão nova).' : 'O microfone está sendo usado por outro programa.')
+        : `Não foi possível abrir o microfone (${e?.name || 'erro'}).`;
+      toast(why, 4500);
+      console.warn('getUserMedia audio failed', e);
     }
   } else {
     state.micOn = forceOn === undefined ? !state.micOn : !!forceOn;

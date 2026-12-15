@@ -1,6 +1,6 @@
 /* Screen Room service worker — makes the app installable and opens fast/offline.
    Bump VERSION whenever you change files in /public so installed apps update. */
-const VERSION = 'sr-v6.0.0';
+const VERSION = 'sr-v6.1.0';
 const SHELL = ['/', '/index.html', '/style.css', '/app.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/logo-256.png', '/icons/favicon-64.png', '/home.js'];
 
 self.addEventListener('install', (e) => {
